@@ -49,10 +49,12 @@
   </div>
 </div>
 <script>
-const DEFAULT_URL = "https://script.google.com/macros/s/AKfycbyxzDmMqbSBsQY9RAJrFhefxJaOZzN6l5s7dm9oqf1UUOGfIcC9qmSKxLWHfuikBzohrQ/exec";
+const DEFAULT_URL = "https://script.google.com/macros/s/AKfycbykaNpfdYIZhD9aa9arVplRw2bPlN__vtysFTUItijLhEeuRLn56r333Y4memBCCN90XA/exec";
 const KEY = "espacePedago.url";
 const $ = id => document.getElementById(id);
 const frame = $("app"), setup = $("setup"), menu = $("menu");
+/* Ancienne adresse gardée dans un appareil : on passe à la nouvelle. */
+if ((localStorage.getItem(KEY) || "").includes("AKfycbyxzDmMqbSBsQY9RAJrFhefxJaOZzN6l5s7dm9oqf1UUOGfIcC9qmSKxLWHfuikBzohrQ")) localStorage.removeItem(KEY);
 const cur = () => localStorage.getItem(KEY) || DEFAULT_URL;
 function valid(u){ return /^https:\/\/script\.google\.com\/(a\/[^/]+\/)?macros\/s\/[\w-]+\/exec(\?.*)?$/.test(u.trim()); }
 function showApp(u){ setup.style.display="none"; frame.src=u; frame.style.display="block"; menu.style.display="flex"; }
